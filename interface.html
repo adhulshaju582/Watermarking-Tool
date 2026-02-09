@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robust Lossless Watermarking v3.0</title>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛡️ Robust Lossless Watermarking v3.0</h1>
+            <p>Attack-Resistant • Statistical Analysis • Zero Text Changes</p>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert alert-success">
+            <strong>✅ Features:</strong>
+            Lossless watermarking (0% changes) • Z-Score & P-Value analysis • Before/After comparison • Attack resistance testing
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="switchTab('create')">📝 Create</button>
+                <button class="tab-button" onclick="switchTab('detect')">🔍 Detect</button>
+                <button class="tab-button" onclick="switchTab('test')">⚔️ Test Attack</button>
+                <button class="tab-button" onclick="switchTab('analysis')">📊 Analysis</button>
+            </div>
+
+            <!-- Create Tab -->
+            <div id="create" class="tab-content active">
+                <h2 style="margin-bottom: 20px;">Create Watermark</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Enter your text below. We'll generate a cryptographic certificate WITHOUT modifying your text.
+                </p>
+
+                <div class="form-group">
+                    <label for="originalText">Your Original Text</label>
+                    <textarea id="originalText" placeholder="Enter your text here. It will NOT be modified..."></textarea>
+                </div>
+
+                <button class="btn-primary" onclick="createWatermark()">🔐 Create Robust Watermark</button>
+
+                <div id="createResult"></div>
+            </div>
+
+            <!-- Detect Tab -->
+            <div id="detect" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Detect Watermark</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Paste text to check for watermarks. Works even if the text has been modified!
+                </p>
+
+                <div class="form-group">
+                    <label for="detectText">Text to Check (can be modified)</label>
+                    <textarea id="detectText" placeholder="Paste text to check for watermarks (works even if modified)..."></textarea>
+                </div>
+
+                <div class="slider-container">
+                    <label>
+                        Similarity Threshold: <span class="slider-value" id="thresholdValue">25%</span>
+                    </label>
+                    <input type="range" class="slider" id="threshold" min="15" max="50" value="25" oninput="updateThreshold()">
+                    <small style="color: #666;">Lower = more tolerant to changes | Higher = stricter matching</small>
+                </div>
+
+                <button class="btn-primary" onclick="detectWatermark()">🔍 Detect Watermark</button>
+
+                <div id="detectResult"></div>
+                <div id="detectCharts"></div>
+            </div>
+
+            <!-- Test Attack Tab -->
+            <div id="test" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Test Attack Resistance</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Test how well the watermark survives different types of attacks.
+                </p>
+
+                <div class="form-group">
+                    <label for="testText">Watermarked Text</label>
+                    <textarea id="testText" placeholder="Paste watermarked text to test against attacks..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="attackType">Attack Type</label>
+                    <select id="attackType">
+                        <option value="paraphrase">Paraphrase (Synonym Replacement)</option>
+                        <option value="deletion">Deletion (Remove Words)</option>
+                        <option value="insertion">Insertion (Add Words)</option>
+                        <option value="combined">Combined Attack</option>
+                    </select>
+                </div>
+
+                <div class="slider-container">
+                    <label>
+                        Attack Intensity: <span class="slider-value" id="intensityValue">50%</span>
+                    </label>
+                    <input type="range" class="slider" id="intensity" min="10" max="90" value="50" oninput="updateIntensity()">
+                    <small style="color: #666;">Higher = more aggressive attack</small>
+                </div>
+
+                <button class="btn-primary" onclick="testAttack()">⚔️ Launch Attack & Test Detection</button>
+
+                <div id="testResult"></div>
+                <div id="testCharts"></div>
+            </div>
+
+            <!-- Analysis Tab -->
+            <div id="analysis" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Comprehensive Robustness Analysis</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    Run a full suite of tests across multiple attack types and intensities to evaluate watermark robustness.
+                </p>
+
+                <div class="form-group">
+                    <label for="analysisText">Text to Analyze</label>
+                    <textarea id="analysisText" placeholder="Paste watermarked text to analyze robustness across multiple attacks..."></textarea>
+                </div>
+
+                <button class="btn-primary" onclick="analyzeRobustness()">📊 Run Full Analysis</button>
+
+                <div id="analysisLoading" class="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 15px; color: #666;">Running comprehensive attack tests (this may take a moment)...</p>
+                </div>
+
+                <div id="analysisResult"></div>
+                <div id="analysisCharts"></div>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="alert alert-info" style="margin-top: 20px;">
+            <strong>ℹ️ How It Works:</strong> This system uses semantic fingerprinting (MinHash, n-grams, etc.) to create a robust watermark
+            that survives paraphrasing, deletion, and insertion attacks. Statistical analysis (z-score, p-value) provides confidence metrics.
+            <br><br>
+            <strong>📖 Statistical Metrics:</strong>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li><strong>Z-Score:</strong> Measures how many standard deviations above random chance the similarity is. Higher = more confident detection.</li>
+                <li><strong>P-Value:</strong> Probability that the match occurred by random chance. Lower = more significant.</li>
+                <li><strong>Significance Levels:</strong> p < 0.001 (extremely significant), p < 0.01 (highly significant), p < 0.05 (significant)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="scripts.js"></script>
+</body>
+</html>
