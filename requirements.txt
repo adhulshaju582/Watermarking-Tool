@@ -1,0 +1,7 @@
+Flask==3.1.2
+flask_cors==6.0.2
+nltk==3.9.2
+numpy==2.4.2
+spacy==3.8.11
+torch==2.10.0
+transformers==5.1.0
